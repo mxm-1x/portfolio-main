@@ -1,6 +1,16 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 
+export const PROJECT_ROLES = {
+    ALL: 'All',
+    FULL_STACK_DEV: 'Full Stack Dev',
+    AI_ENGINEER: 'AI Engineer',
+    DATA_ANALYST: 'Data Analyst',
+    ML_ENGINEER: 'ML Engineer',
+} as const;
+
+export type ProjectRole = typeof PROJECT_ROLES[keyof typeof PROJECT_ROLES];
+
 interface Project {
     id: number;
     title: string;
@@ -11,6 +21,7 @@ interface Project {
     link: string;
     github: string;
     color: string;
+    project_role: ProjectRole;
 }
 
 const projects: Project[] = [
@@ -24,7 +35,8 @@ const projects: Project[] = [
         emoji: "🧺",
         link: "https://laundrylinkk.netlify.app/",
         github: "https://github.com/mxm-1x/frontend",
-        color: "#3b82f6" // Blue
+        color: "#3b82f6", // Blue
+        project_role: PROJECT_ROLES.FULL_STACK_DEV
     },
     {
         id: 2,
@@ -35,7 +47,8 @@ const projects: Project[] = [
         emoji: "💬",
         link: "https://formiqa.vercel.app/",
         github: "https://github.com/mxm-1x/formiqa.git",
-        color: "#8b5cf6" // Violet
+        color: "#8b5cf6", // Violet
+        project_role: PROJECT_ROLES.FULL_STACK_DEV
     },
     {
         id: 3,
@@ -46,8 +59,22 @@ const projects: Project[] = [
         emoji: "🧠",
         link: "https://get-notey.vercel.app/",
         github: "https://github.com/mxm-1x/get-notey.git",
-        color: "#f59e0b" // Amber
+        color: "#f59e0b", // Amber
+        project_role: PROJECT_ROLES.AI_ENGINEER
     },
+    {
+        id: 4,
+        title: "Restaurant Success Factor Analysis (Zomato D",
+        problem: "Analyzing the factors that contribute to the success of restaurants in a particular area.",
+        solution: "This project performs a deep dive into restaurant performance data to identify the key drivers of high ratings and customer engagement. By analyzing factors such as pricing, online ordering capabilities, and table booking services, we provide actionable insights for restaurant owners and stakeholders.",
+        tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn"],
+        emoji: "📊",
+        link: "https://github.com/mxm-1x/zomato",
+        github: "https://github.com/mxm-1x/zomato",
+        color: "#f50b0bff", // Amber
+        project_role: PROJECT_ROLES.DATA_ANALYST
+    },
+
 ];
 
 
@@ -149,6 +176,13 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                             </div>
                         </div>
 
+                        <div className="space-y-2">
+                            <p className="text-xs font-mono text-gray-500 uppercase tracking-widest">Role</p>
+                            <p className="text-gray-300 text-sm leading-relaxed font-medium">
+                                {project.project_role}
+                            </p>
+                        </div>
+
                         <div className="pt-2 flex gap-4">
                             <a href={project.link} onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-white border-b border-white pb-1 hover:text-blue-400 hover:border-blue-400 transition-colors">Live Demo</a>
                             <a href={project.github} onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-gray-400 border-b border-gray-400 pb-1 hover:text-white hover:border-white transition-colors">GitHub</a>
@@ -161,18 +195,46 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 };
 
 const Projects: React.FC = () => {
+    const [selectedRole, setSelectedRole] = useState<ProjectRole>(PROJECT_ROLES.ALL);
+    
+    const roles = Object.values(PROJECT_ROLES);
+    
+    const filteredProjects = selectedRole === PROJECT_ROLES.ALL 
+        ? projects 
+        : projects.filter(p => p.project_role === selectedRole);
+
     return (
         <div className="w-full max-w-7xl mx-auto p-8 pt-24 pb-32">
             <motion.h2
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-6xl font-bold text-white mb-16 text-center font-syne uppercase tracking-tighter"
+                className="text-6xl font-bold text-white mb-12 text-center font-syne uppercase tracking-tighter"
             >
                 Selected Works
             </motion.h2>
 
+            <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex flex-wrap justify-center gap-4 mb-12"
+            >
+                {roles.map((role) => (
+                    <button
+                        key={role}
+                        onClick={() => setSelectedRole(role)}
+                        className={`px-6 py-2 rounded-full font-medium text-sm transition-all duration-300 ${
+                            selectedRole === role 
+                            ? 'bg-white text-black' 
+                            : 'bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border border-white/10'
+                        }`}
+                    >
+                        {role}
+                    </button>
+                ))}
+            </motion.div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {projects.map((project, index) => (
+                {filteredProjects.map((project, index) => (
                     <ProjectCard key={project.id} project={project} index={index} />
                 ))}
             </div>

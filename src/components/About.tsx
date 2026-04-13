@@ -39,7 +39,7 @@ const About: React.FC = () => {
                     <span className="italic font-light">Mahanwar</span>
                 </h1>
                 <p className="mt-6 text-xl text-gray-700 max-w-2xl ml-auto font-syne">
-                    I build production-ready web apps, AI tools, and scalable systems — fast.
+                    AI/ML developer focused on building agents, automation tools, and scalable products for early-stage startups.
                 </p>
 
                 <div className="mt-8 flex gap-4 justify-end flex-wrap">
@@ -54,10 +54,10 @@ const About: React.FC = () => {
             </motion.div>
 
             {/* Content Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mt-12">
 
-                {/* Left Column: Image Placeholder / About Me */}
-                <motion.div variants={itemVariants} className="lg:col-span-5 space-y-12">
+                {/* Left Column: Profile Image & Connect */}
+                <motion.div variants={itemVariants} className="lg:col-span-5 space-y-8 lg:sticky lg:top-24 relative">
                     <div className="aspect-[3/4] bg-gray-200 rounded-sm w-full relative overflow-hidden grayscale hover:grayscale-0 transition-all duration-500">
                         <img
                             src="/mm.jpg"
@@ -66,7 +66,34 @@ const About: React.FC = () => {
                         />
                     </div>
 
-                    <section className="pt-4">
+                    {/* Connect Section (Sidebar on Desktop) */}
+                    <section className="pt-4 hidden lg:block">
+                        <div className="flex items-center gap-4 mb-6">
+                            <span className="text-2xl">🔗</span>
+                            <h2 className="text-xl font-mono text-gray-500 uppercase tracking-widest">Connect</h2>
+                        </div>
+                        <div className="flex flex-col gap-4 pl-1">
+                            <a href="/resume.pdf" target="_blank" className="text-lg font-bold text-gray-900 w-fit hover:text-gray-500 transition-colors">
+                                📄 Resume
+                            </a>
+                            <a href="https://github.com/mxm-1x" target="_blank" className="text-lg font-bold text-gray-900 w-fit hover:text-gray-500 transition-colors">
+                                🐙 GitHub
+                            </a>
+                            <a href="https://linkedin.com/in/malharmahanwar" target="_blank" className="text-lg font-bold text-gray-900 w-fit hover:text-gray-500 transition-colors">
+                                💼 LinkedIn
+                            </a>
+                            <a href="mailto:malharmahanor@gmail.com" className="text-lg font-bold text-gray-900 w-fit hover:text-gray-500 transition-colors">
+                                📧 Email
+                            </a>
+                        </div>
+                    </section>
+                </motion.div>
+
+                {/* Right Column: Bio, Skills & Experience */}
+                <motion.div variants={itemVariants} className="lg:col-span-7 space-y-12 lg:pl-8">
+
+                    {/* About Me Section Moved to Right */}
+                    <section>
                         <div className="flex items-center gap-4 mb-4">
                             <span className="text-2xl">👋</span>
                             <h2 className="text-xl font-mono text-gray-500 uppercase tracking-widest">About Me</h2>
@@ -77,10 +104,6 @@ const About: React.FC = () => {
                             I care about clean architecture, good UX, and shipping things that actually work.
                         </p>
                     </section>
-                </motion.div>
-
-                {/* Right Column: Skills & Experience */}
-                <motion.div variants={itemVariants} className="lg:col-span-7 space-y-12 pt-8">
 
                     {/* Skills Section */}
                     <section className="border-t border-gray-300 pt-8">
@@ -136,8 +159,8 @@ const About: React.FC = () => {
                         </ul>
                     </section>
 
-                    {/* Resume & Links */}
-                    <section className="border-t border-gray-300 pt-8">
+                    {/* Connect Section for Mobile (Hidden on Desktop, shows under XP) */}
+                    <section className="border-t border-gray-300 pt-8 lg:hidden block">
                         <div className="flex items-center gap-4 mb-6">
                             <span className="text-2xl">🔗</span>
                             <h2 className="text-xl font-mono text-gray-500 uppercase tracking-widest">Connect</h2>

@@ -97,7 +97,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
             onClick={() => setIsHovered(!isHovered)}
-            className="group relative h-[450px] rounded-3xl overflow-hidden cursor-pointer"
+            className="group relative min-h-[450px] flex flex-col rounded-3xl overflow-hidden cursor-pointer"
         >
             {/* Inner Card (Sticker Area) */}
             <div className="absolute inset-0 z-0">
@@ -122,17 +122,15 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
             {/* Expanding Overlay Wrapper - Handles Hover & Hit Area */}
             <motion.div
-                className="absolute bottom-0 left-0 w-full z-10 overflow-hidden flex flex-col justify-end"
-                initial={{ height: "80px", padding: "12px" }}
+                className="relative w-full z-10 flex flex-col mt-auto"
+                initial={{ padding: "12px" }}
                 animate={{
-                    height: isHovered ? "100%" : "80px",
                     padding: "12px"
                 }}
-                transition={{ type: "spring", stiffness: 120, damping: 20 }}
             >
                 {/* Inner Black Card Content */}
                 <motion.div
-                    className="w-full h-full bg-[#050505] flex flex-col justify-between overflow-hidden border border-white/10"
+                    className="w-full bg-[#050505] flex flex-col overflow-hidden border border-white/10"
                     style={{ borderRadius: "20px" }}
                     animate={{
                         padding: isHovered ? "24px" : "12px"
@@ -147,9 +145,14 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
 
                     {/* Content (Revealed on hover) */}
                     <motion.div
-                        className="space-y-6 mt-4"
-                        animate={{ opacity: isHovered ? 1 : 0 }}
-                        transition={{ duration: 0.3, delay: 0.1 }}
+                        className="space-y-6 overflow-hidden"
+                        initial={false}
+                        animate={{ 
+                            height: isHovered ? "auto" : 0, 
+                            opacity: isHovered ? 1 : 0,
+                            marginTop: isHovered ? "16px" : 0
+                        }}
+                        transition={{ duration: 0.3 }}
                     >
                         <div className="space-y-2">
                             <p className="text-xs font-mono text-gray-500 uppercase tracking-widest">Problem</p>

@@ -64,7 +64,7 @@ const projects: Project[] = [
     },
     {
         id: 4,
-        title: "Restaurant Success Factor Analysis (Zomato D",
+        title: "Zomato: Restaurant Success Factor Analysis",
         problem: "Analyzing the factors that contribute to the success of restaurants in a particular area.",
         solution: "This project performs a deep dive into restaurant performance data to identify the key drivers of high ratings and customer engagement. By analyzing factors such as pricing, online ordering capabilities, and table booking services, we provide actionable insights for restaurant owners and stakeholders.",
         tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn"],
@@ -92,7 +92,7 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
             transition={{
                 duration: 0.3,
                 delay: index * 0.1,
-                backgroundColor: { duration: 0.3 }
+                backgroundColor: { duration: 0.5, ease: "easeOut" }
             }}
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
@@ -135,12 +135,14 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                     animate={{
                         padding: isHovered ? "24px" : "12px"
                     }}
-                    transition={{ duration: 0.4, ease: "easeInOut" }}
+                    transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 >
                     {/* Header (Always visible) */}
-                    <div className="flex justify-between items-center w-full shrink-0 h-[32px]">
-                        <h3 className="text-2xl font-bold text-white font-syne truncate pr-4">{project.title}</h3>
-                        <span className="text-white/50 text-2xl">↗</span>
+                    <div className={`flex justify-between w-full shrink-0 ${isHovered ? 'items-start min-h-[32px]' : 'items-center h-[32px]'}`}>
+                        <h3 className={`text-2xl font-bold text-white font-syne pr-4 ${isHovered ? 'whitespace-normal' : 'truncate'}`}>
+                            {project.title}
+                        </h3>
+                        <span className={`text-white/50 text-2xl ${isHovered ? 'mt-1' : ''}`}>↗</span>
                     </div>
 
                     {/* Content (Revealed on hover) */}
@@ -152,7 +154,11 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                             opacity: isHovered ? 1 : 0,
                             marginTop: isHovered ? "16px" : 0
                         }}
-                        transition={{ duration: 0.3 }}
+                        transition={{ 
+                            duration: 0.5, 
+                            ease: [0.22, 1, 0.36, 1],
+                            opacity: { duration: 0.3, delay: isHovered ? 0.2 : 0 }
+                        }}
                     >
                         <div className="space-y-2">
                             <p className="text-xs font-mono text-gray-500 uppercase tracking-widest">Problem</p>

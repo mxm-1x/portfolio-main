@@ -115,15 +115,15 @@ const About: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             <div>
                                 <h3 className="font-bold text-gray-900 mb-2">Frontend</h3>
-                                <p className="text-gray-700">React, Next.js, Tailwind CSS</p>
+                                <p className="text-gray-700">HTML5, CSS3, JavaScript, TypeScript, React, Next.js, React Native, Tailwind CSS, Redux, React Router, React Query, React Hook Form, Three.js, Vite, Chart.js</p>
                             </div>
                             <div>
                                 <h3 className="font-bold text-gray-900 mb-2">Backend</h3>
-                                <p className="text-gray-700">Node.js, Express, REST APIs</p>
+                                <p className="text-gray-700">Node.js, Express.js, FastAPI, GraphQL, JWT, Socket.io</p>
                             </div>
                             <div>
                                 <h3 className="font-bold text-gray-900 mb-2">Databases</h3>
-                                <p className="text-gray-700">PostgreSQL, MongoDB, Firebase</p>
+                                <p className="text-gray-700">MongoDB, MySQL, PostgreSQL, Redis, Firebase, Supabase, Prisma</p>
                             </div>
                             <div>
                                 <h3 className="font-bold text-gray-900 mb-2">Auth & Infra</h3>
@@ -131,8 +131,16 @@ const About: React.FC = () => {
                             </div>
 
                             <div>
-                                <h3 className="font-bold text-gray-900 mb-2">Tools</h3>
-                                <p className="text-gray-700">Git, GitHub, VS Code, Postman</p>
+                                <h3 className="font-bold text-gray-900 mb-2">AI / Data Science</h3>
+                                <p className="text-gray-700">Python, NumPy, Pandas, Matplotlib, SciPy, scikit-learn, Keras, LangGraph, LangChain, Hugging Face, Jupyter Notebook, Google Colab</p>
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-gray-900 mb-2">DevOps / Deployment:</h3>
+                                <p className="text-gray-700">Vercel, Netlify, Render, Heroku</p>
+                            </div>
+                            <div>
+                                <h3 className="font-bold text-gray-900 mb-2">Tools & Design</h3>
+                                <p className="text-gray-700">Git, GitHub, Postman, Figma, Canva, Adobe XD, Adobe Illustrator</p>
                             </div>
                         </div>
                     </section>

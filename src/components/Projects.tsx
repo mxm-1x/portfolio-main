@@ -74,6 +74,18 @@ const projects: Project[] = [
         color: "#f50b0bff", // Amber
         project_role: PROJECT_ROLES.DATA_ANALYST
     },
+    {
+        id: 5,
+        title: "Insurance Cost Predictor",
+        problem: "Analyzing what drives restaurant success—such as ratings, pricing, and customer engagement—in a competitive local market.",
+        solution: "This project uses Python-based data analysis and visualization to identify key factors influencing restaurant performance, including pricing, online ordering, and table booking. It delivers actionable insights through EDA and basic machine learning to help optimize business decisions and improve customer satisfaction.",
+        tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "Data Analysis", "Data Visualization", "EDA", "Machine Learning"],
+        emoji: "🤖",
+        link: " https://insurance-cost-forecasting.streamlit.app/",
+        github: "https://github.com/mxm-1x/Insurance_Cost_Predictor/",
+        color: "#f50b3eff", // Amber
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
 
 ];
 

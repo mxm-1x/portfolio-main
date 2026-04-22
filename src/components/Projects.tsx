@@ -84,7 +84,7 @@ const projects: Project[] = [
         link: " https://insurance-cost-forecasting.streamlit.app/",
         github: "https://github.com/mxm-1x/Insurance_Cost_Predictor/",
         color: "#f50b3eff", // Amber
-        project_role: PROJECT_ROLES.AI_ENGINEER
+        project_role: PROJECT_ROLES.ML_ENGINEER
     },
 
 ];

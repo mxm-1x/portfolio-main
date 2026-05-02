@@ -86,6 +86,18 @@ const projects: Project[] = [
         color: "#f50b3eff", // Amber
         project_role: PROJECT_ROLES.ML_ENGINEER
     },
+    {
+        id: 6,
+        title: "RagMind",
+        problem: "Extracting specific insights and interacting with large, text-heavy PDF documents is time-consuming and inefficient without automated contextual search.",
+        solution: "This project implements a Retrieval-Augmented Generation (RAG) pipeline that extracts text from PDFs, chunks and embeds the data into a containerized ChromaDB vector database, and uses OpenRouter for LLM-powered answer generation through an interactive Python CLI chat interface.",
+        tags: ["Python", "RAG", "ChromaDB", "OpenRouter", "Docker", "pypdf", "LLMs"],
+        emoji: "📚",
+        link: "https://github.com/mxm-1x/RagMind",
+        github: "https://github.com/mxm-1x/RagMind",
+        color: "#3e0bf5ff", // Purple
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
 
 ];
 

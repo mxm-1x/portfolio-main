@@ -86,6 +86,42 @@ const projects: Project[] = [
         color: "#f50b3eff", // Amber
         project_role: PROJECT_ROLES.ML_ENGINEER
     },
+    {
+        id: 6,
+        title: "RagMind",
+        problem: "Extracting specific insights and interacting with large, text-heavy PDF documents is time-consuming and inefficient without automated contextual search.",
+        solution: "This project implements a Retrieval-Augmented Generation (RAG) pipeline that extracts text from PDFs, chunks and embeds the data into a containerized ChromaDB vector database, and uses OpenRouter for LLM-powered answer generation through an interactive Python CLI chat interface.",
+        tags: ["Python", "RAG", "ChromaDB", "OpenRouter", "Docker", "pypdf", "LLMs"],
+        emoji: "📚",
+        link: "https://github.com/mxm-1x/RagMind",
+        github: "https://github.com/mxm-1x/RagMind",
+        color: "#3e0bf5ff", // Purple
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
+    {
+        id: 7,
+        title: "ExcuseAI",
+        problem: "Users need an entertaining way to generate believable, human-like excuses for various situations.",
+        solution: "An entertaining multi-agent AI web app where users enter a situation and receive believable, human-like excuses generated collaboratively by 5 specialized CrewAI agents. Features a high-performance FastAPI backend and a modern, futuristic React frontend.",
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS 4", "shadcn/ui", "FastAPI", "CrewAI", "Pydantic", "OpenAI"],
+        emoji: "🎭",
+        link: "https://excuse-ai.streamlit.app/",
+        github: "https://github.com/mxm-1x/Excuse-ai",
+        color: "#f50b8cff", // Pink
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
+    {
+        id: 8,
+        title: "flowPatch | Agentic AI Newsletter Engine",
+        problem: "Need a platform for high-craft newsletter creation that learns writing style rather than just generating generic content.",
+        solution: "An agentic AI platform that uses a collaborative multi-agent system (Researcher, Style Matcher, Drafter, Critic) and Atomic RAG to learn a user's writing style. Features an autonomous reflection loop and a Real-Time Thinking UI streaming agent reasoning.",
+        tags: ["Next.js 14", "AI Agents", "Atomic RAG", "Server-Sent Events", "Multi-Tenancy"],
+        emoji: "💌",
+        link: "https://flow-patch-web.vercel.app/",
+        github: "https://github.com/mxm-1x/flowPatch",
+        color: "#0bf5d4ff", // Cyan
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
 
 ];
 
@@ -205,8 +241,8 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
                         </div>
 
                         <div className="pt-2 flex gap-4">
-                            <a href={project.link} onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-white border-b border-white pb-1 hover:text-blue-400 hover:border-blue-400 transition-colors">Live Demo</a>
-                            <a href={project.github} onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-gray-400 border-b border-gray-400 pb-1 hover:text-white hover:border-white transition-colors">GitHub</a>
+                            <a href={project.link} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-white border-b border-white pb-1 hover:text-blue-400 hover:border-blue-400 transition-colors">Live Demo</a>
+                            <a href={project.github} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="text-sm font-medium text-gray-400 border-b border-gray-400 pb-1 hover:text-white hover:border-white transition-colors">GitHub</a>
                         </div>
                     </motion.div>
                 </motion.div>

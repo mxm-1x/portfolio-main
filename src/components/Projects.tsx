@@ -86,6 +86,30 @@ const projects: Project[] = [
         color: "#f50b3eff", // Amber
         project_role: PROJECT_ROLES.ML_ENGINEER
     },
+    {
+        id: 6,
+        title: "ExcuseAI",
+        problem: "Generating believable, context-aware excuses for tricky situations is often difficult and lacks a human touch.",
+        solution: "An entertaining multi-agent AI web app where users enter a situation and receive believable, human-like excuses, emotional justifications, and multi-channel messages (WhatsApp/Email) generated collaboratively by 5 specialized CrewAI agents.",
+        tags: ["React", "TypeScript", "Vite", "Tailwind CSS 4", "shadcn/ui", "FastAPI", "CrewAI", "Pydantic"],
+        emoji: "🎭",
+        link: "https://excuse-ai.streamlit.app/",
+        github: "https://github.com/mxm-1x/excuse-ai",
+        color: "#ec4899", // Pink
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
+    {
+        id: 7,
+        title: "flowPatch | Agentic AI Newsletter Engine",
+        problem: "Basic prompting for newsletters produces generic, robotic text that fails to capture the creator's unique writing style and intent.",
+        solution: "An agentic AI platform that learns a user's writing style through Atomic RAG and uses a collaborative multi-agent system (Researcher, Style Matcher, Drafter, Critic) with an autonomous reflection loop to generate human-grade newsletters.",
+        tags: ["Next.js 14", "React", "Multi-Agent System", "Atomic RAG", "Server-Sent Events", "Auth"],
+        emoji: "📰",
+        link: "https://flow-patch-web.vercel.app/",
+        github: "https://github.com/mxm-1x/flowPatch",
+        color: "#10b981", // Emerald
+        project_role: PROJECT_ROLES.AI_ENGINEER
+    },
 
 ];
 

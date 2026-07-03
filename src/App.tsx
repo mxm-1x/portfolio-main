@@ -11,10 +11,10 @@ function App() {
     <>
       <motion.div
         className="fixed inset-0 z-[-1] transition-colors duration-500"
-        animate={{ backgroundColor: activeTab === 'projects' ? '#050505' : '#f4f4f4' }}
+        animate={{ backgroundColor: activeTab === 'projects' ? '#ff6b9d' : '#ffe4ec' }}
       />
 
-      <div className="bg-grid"></div>
+      <div className="bg-grid" />
       <motion.div
         className="border-gradient"
         animate={{ opacity: activeTab === 'projects' ? 0 : 1 }}

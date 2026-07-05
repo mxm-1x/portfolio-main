@@ -11,7 +11,7 @@ function App() {
     <>
       <motion.div
         className="fixed inset-0 z-[-1] transition-colors duration-500"
-        animate={{ backgroundColor: activeTab === 'projects' ? '#050505' : '#f4f4f4' }}
+        animate={{ backgroundColor: activeTab === 'projects' ? '#050505' : '#fce4ec' }}
       />
 
       <div className="bg-grid"></div>
